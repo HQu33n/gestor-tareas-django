@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Detalles de la tarea</h2>
+  <p><strong>Título:</strong> {{ object.titulo }}</p>
+  <p><strong>Descripción:</strong> {{ object.descripcion }}</p>
+  <p><strong>Prioridad:</strong> {{ object.prioridad }}</p>
+  <p><strong>Vigente:</strong> {{ object.vigente }}</p>
+  <p><strong>Fecha de creación:</strong> {{ object.fecha_creacion }}</p>
+  <p><strong>Fecha límite:</strong> {{ object.fecha_limite }}</p>
+  <a href="{% url 'tarea_update' object.pk %}">Editar</a>
+  <a href="{% url 'tarea_delete' object.pk %}">Eliminar</a>
+  <a href="{% url 'tarea_list' %}">Volver a la lista</a>
+{% endblock %}

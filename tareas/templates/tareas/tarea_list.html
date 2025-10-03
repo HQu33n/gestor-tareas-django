@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Lista de tareas</h2>
+  <a href="{% url 'tarea_create' %}">Nueva tarea</a>
+  <ul>
+    {% for tarea in tareas %}
+      <li>
+        <a href="{% url 'tarea_detail' tarea.pk %}">{{ tarea.titulo }}</a>
+        | Prioridad: {{ tarea.prioridad }}
+        | Vigente: {{ tarea.vigente }}
+        | <a href="{% url 'tarea_update' tarea.pk %}">Editar</a>
+        | <a href="{% url 'tarea_delete' tarea.pk %}">Borrar</a>
+      </li>
+    {% empty %}
+      <li>No hay tareas registradas.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
